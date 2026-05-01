@@ -41,3 +41,7 @@ data/embeddings_cache/
 # LangSmith
 .langsmith/
 docs/
+
+!evaluate/results/eval_*_tuning_v2_*.json
+!evaluate/results/eval_*_tuning_v3_*.json
+!evaluate/results/eval_*_tuning_v4_*.json
