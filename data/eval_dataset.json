@@ -1,0 +1,216 @@
+{
+  "version": "1.0",
+  "description": "한국어 RAG 평가 데이터셋. RAGAS + 자체 메트릭(MRR, Recall@K) 평가용.",
+  "schema": {
+    "id": "고유 ID",
+    "question": "사용자 질문",
+    "ground_truth": "정답 답변 (RAGAS Context Recall/Precision 평가용). 함정 질문은 '정보 없음' 명시.",
+    "relevant_doc_ids": "정답에 필요한 문서 doc_id 리스트 (자체 메트릭 MRR/Recall용)",
+    "category": "주 카테고리",
+    "difficulty": "1=직접 매칭, 2=추론 필요, 3=다중 문서 종합",
+    "query_type": "fact|semantic|number|multi_doc|negation|trap",
+    "notes": "이 질문이 측정하는 것 (디버깅/문서화용)"
+  },
+  "items": [
+    {
+      "id": "q01",
+      "question": "연차 휴가 신청은 며칠 전까지 해야 하나요?",
+      "ground_truth": "연차 사용 희망일 최소 3영업일 전까지 그룹웨어 전자결재 시스템을 통해 신청해야 합니다.",
+      "relevant_doc_ids": ["hr_annual_leave"],
+      "category": "hr",
+      "difficulty": 1,
+      "query_type": "fact",
+      "notes": "직접 매칭 - BM25가 강할 것으로 예상"
+    },
+    {
+      "id": "q02",
+      "question": "입사한 지 6개월 된 신입사원은 연차를 며칠 사용할 수 있나요?",
+      "ground_truth": "입사 후 1년 미만 직원은 1개월 개근 시마다 1일의 유급휴가를 부여받으므로, 입사 후 6개월이 경과한 직원은 최대 6일의 연차를 사용할 수 있습니다.",
+      "relevant_doc_ids": ["hr_annual_leave"],
+      "category": "hr",
+      "difficulty": 2,
+      "query_type": "number",
+      "notes": "수치 정확도 - 환각 위험 높음"
+    },
+    {
+      "id": "q03",
+      "question": "재택근무 시 코어타임은 언제인가요?",
+      "ground_truth": "재택근무 시 코어타임은 오전 10시부터 오후 4시까지입니다. 이 시간 동안 사내 메신저, 이메일, 화상회의에 즉시 응답할 수 있어야 합니다.",
+      "relevant_doc_ids": ["hr_remote_work"],
+      "category": "hr",
+      "difficulty": 1,
+      "query_type": "fact",
+      "notes": "사실 확인"
+    },
+    {
+      "id": "q04",
+      "question": "쉬고 싶을 때는 어떻게 신청하나요?",
+      "ground_truth": "연차 휴가는 사용 희망일 최소 3영업일 전까지 그룹웨어 전자결재 시스템을 통해 신청합니다. 본인 → 팀장 → 본부장 순으로 결재가 진행되며, 본부장 결재 완료 후 휴가가 확정됩니다.",
+      "relevant_doc_ids": ["hr_annual_leave"],
+      "category": "hr",
+      "difficulty": 2,
+      "query_type": "semantic",
+      "notes": "의미 검색 - '쉬다' → '연차/휴가' 매핑 필요. Dense가 강할 것"
+    },
+    {
+      "id": "q05",
+      "question": "결혼할 때 회사에서 얼마를 지원하나요?",
+      "ground_truth": "본인 결혼 시 100만원의 경조사비가 지원됩니다. 직계 가족(자녀, 형제자매)의 결혼 시에는 30만원이 지원됩니다.",
+      "relevant_doc_ids": ["hr_benefits"],
+      "category": "hr",
+      "difficulty": 2,
+      "query_type": "number",
+      "notes": "표 안의 숫자 추출 - 청킹이 표를 잘 보존했는지 측정"
+    },
+    {
+      "id": "q06",
+      "question": "건강검진은 얼마나 자주 받을 수 있나요?",
+      "ground_truth": "만 30세 이상 직원은 매년 1회, 만 30세 미만은 격년 1회 종합건강검진을 회사 비용으로 받을 수 있습니다. 매년 4월부터 11월 사이에 실시합니다.",
+      "relevant_doc_ids": ["hr_benefits"],
+      "category": "hr",
+      "difficulty": 1,
+      "query_type": "fact",
+      "notes": "조건부 답변 (나이별로 다름)"
+    },
+    {
+      "id": "q07",
+      "question": "10만원 이상 법인카드 결제하려면 결재선이 어떻게 되나요?",
+      "ground_truth": "10만원 이상 50만원 미만은 본인 → 팀장 → 본부장 → 재무팀장의 결재선을 거칩니다. 50만원 이상은 추가로 대표이사 결재가 필요합니다. 10만원 이상 결재는 사전 품의를 원칙으로 합니다.",
+      "relevant_doc_ids": ["finance_expense"],
+      "category": "finance",
+      "difficulty": 2,
+      "query_type": "number",
+      "notes": "표 + 숫자 + 결재 단계. 환각 위험 매우 높음"
+    },
+    {
+      "id": "q08",
+      "question": "출장비 정산은 며칠 안에 해야 하나요?",
+      "ground_truth": "출장 종료일로부터 7영업일 이내에 그룹웨어 '재무 > 출장비 정산' 메뉴에서 정산해야 합니다. 7일을 초과한 정산은 부서장 승인서를 첨부해야 처리됩니다.",
+      "relevant_doc_ids": ["finance_expense"],
+      "category": "finance",
+      "difficulty": 1,
+      "query_type": "fact",
+      "notes": "직접 매칭"
+    },
+    {
+      "id": "q09",
+      "question": "100만원짜리 사무용 비품을 구매하려면 어떻게 진행해야 하나요?",
+      "ground_truth": "50만원 이상 300만원 미만 구매는 2개 이상의 비교 견적이 필요하며, 결재선은 본인 → 팀장 → 본부장 → 재무팀장입니다. 100만원 이상 비품 구매는 비품 관리 대장 등재가 필수이며 자산 라벨을 부착해야 합니다.",
+      "relevant_doc_ids": ["finance_procurement"],
+      "category": "finance",
+      "difficulty": 3,
+      "query_type": "multi_doc",
+      "notes": "구매 절차 + 견적 + 자산 관리. 한 문서지만 여러 섹션 필요"
+    },
+    {
+      "id": "q10",
+      "question": "법인카드를 분실하면 어떻게 해야 하나요?",
+      "ground_truth": "법인카드 분실 시 즉시 카드사에 분실 신고하고, 재무팀에 보고해야 합니다. 신고 지연으로 인한 부정 사용은 본인에게 책임이 부과될 수 있습니다.",
+      "relevant_doc_ids": ["finance_expense"],
+      "category": "finance",
+      "difficulty": 1,
+      "query_type": "fact",
+      "notes": "사실 확인"
+    },
+    {
+      "id": "q11",
+      "question": "회사 비밀번호는 몇 글자 이상이어야 하나요?",
+      "ground_truth": "사내 시스템 비밀번호는 최소 12자 이상이어야 하며, 영문 대소문자, 숫자, 특수문자 중 3종류 이상을 조합하고, 사전 단어나 추측 가능한 패턴은 금지됩니다. 90일마다 변경 의무가 있습니다.",
+      "relevant_doc_ids": ["it_security_policy"],
+      "category": "it",
+      "difficulty": 1,
+      "query_type": "number",
+      "notes": "숫자 정확도"
+    },
+    {
+      "id": "q12",
+      "question": "사외에서 회사 시스템에 접속하려면 어떻게 해야 하나요?",
+      "ground_truth": "사외에서 사내 시스템(그룹웨어, 코드 저장소, 데이터베이스 등)에 접속할 때는 반드시 회사 VPN을 경유해야 합니다. VPN은 정보보안팀이 발급한 설정 파일로 설치하며, 그룹웨어 'IT 지원 > VPN 신청'에서 신청 후 부서장 승인을 받아 영업일 1일 이내 발급됩니다.",
+      "relevant_doc_ids": ["it_security_policy"],
+      "category": "it",
+      "difficulty": 2,
+      "query_type": "semantic",
+      "notes": "의미 검색 - '사외 접속' → 'VPN' 매핑"
+    },
+    {
+      "id": "q13",
+      "question": "전자결재를 잘못 올렸는데 회수할 수 있나요?",
+      "ground_truth": "상신한 문서는 결재가 시작되기 전까지 본인이 회수할 수 있습니다. '내 문서함 > 진행 중' 메뉴에서 해당 문서 우측의 '회수' 버튼을 클릭합니다. 이미 결재가 시작된 후에는 회수가 불가능하며, 결재자에게 반려를 요청해야 합니다.",
+      "relevant_doc_ids": ["it_groupware_guide"],
+      "category": "it",
+      "difficulty": 1,
+      "query_type": "fact",
+      "notes": "절차 안내"
+    },
+    {
+      "id": "q14",
+      "question": "PC가 부팅이 안 되는데 어디로 연락해야 하나요?",
+      "ground_truth": "본인 PC 장애는 P2(높음) 분류로 응답 1시간, 해결 8시간 SLA가 적용됩니다. 그룹웨어 'IT 지원 요청' 또는 #it-helpdesk 채널에 신고하거나, 긴급 시 내선 7777로 전화합니다. 신고 시 증상, 발생 시점, 최근 변경 사항, 시도한 조치를 함께 제공하면 빠르게 대응됩니다.",
+      "relevant_doc_ids": ["it_helpdesk_guide"],
+      "category": "it",
+      "difficulty": 2,
+      "query_type": "semantic",
+      "notes": "의미 검색 + SLA 정보 - '부팅 안 됨' → 'PC 장애'"
+    },
+    {
+      "id": "q15",
+      "question": "외부 컨퍼런스 참가비는 어떻게 처리되나요?",
+      "ground_truth": "직무 관련 외부 교육, 컨퍼런스 참가 비용은 1인당 연 200만원 한도로 지원됩니다. 참가 희망일 최소 2주 전에 그룹웨어 '교육 > 외부 교육 신청'에서 신청하며, 본인 → 팀장 → 본부장 결재(100만원 초과 시 인재개발팀장 추가)를 거칩니다. 사후 정산이 아닌 사전 승인이 원칙입니다.",
+      "relevant_doc_ids": ["edu_training_program"],
+      "category": "education",
+      "difficulty": 2,
+      "query_type": "multi_doc",
+      "notes": "교육 지원 - 단일 문서지만 여러 섹션 종합 필요"
+    },
+    {
+      "id": "q16",
+      "question": "회의실을 예약했는데 외부 손님 미팅이 잡혀서 양보해달라고 합니다. 양보해야 하나요?",
+      "ground_truth": "회의실 예약 우선순위에서 외부 인사 참여 회의가 가장 높은 우선순위(1순위)이므로, 24시간 이상 여유가 있는 경우에 한해 양보가 권장됩니다. 양보 시 상위 예약자는 양보자에게 양해 메시지를 전달합니다.",
+      "relevant_doc_ids": ["general_meeting_room"],
+      "category": "general",
+      "difficulty": 2,
+      "query_type": "semantic",
+      "notes": "복합 조건 추론"
+    },
+    {
+      "id": "q17",
+      "question": "유연근무제로 출근 시간을 선택할 수 있나요?",
+      "ground_truth": "부서장 협의 하에 출근 시간을 오전 8시, 9시, 10시 중에서 선택할 수 있습니다. 선택한 출근 시간 기준으로 9시간(점심 포함) 후 퇴근하며, 출근 시간은 월 단위로 변경 가능합니다.",
+      "relevant_doc_ids": ["general_dress_code"],
+      "category": "general",
+      "difficulty": 1,
+      "query_type": "fact",
+      "notes": "사실 확인 - 일반/근무 환경 안내 문서에 있음"
+    },
+    {
+      "id": "q18",
+      "question": "AWS 자격증을 따면 회사에서 어떤 지원을 받을 수 있나요?",
+      "ground_truth": "AWS는 회사가 직무 관련성을 인정한 자격증 목록에 포함되어 있어, 응시료 100% 지원(취득 시)과 합격 시 격려금(자격증 등급에 따라 10~50만원)이 지급됩니다. 응시료는 사후 정산이며, 자격증 취득 증빙(합격증, 자격증 사본)을 그룹웨어에 등재 후 신청합니다. 연 2회까지 응시료 지원이 가능합니다.",
+      "relevant_doc_ids": ["edu_training_program"],
+      "category": "education",
+      "difficulty": 2,
+      "query_type": "multi_doc",
+      "notes": "복수 섹션 (자격증 목록 + 지원 내용 + 횟수)"
+    },
+    {
+      "id": "q19",
+      "question": "회사 PC에 USB를 꽂아서 자료를 옮길 수 있나요?",
+      "ground_truth": "업무용 PC에 외부 USB, 외장 하드, SD카드 등 이동식 저장 장치 연결은 원칙적으로 금지됩니다. 업무상 필요 시 정보보안팀에 사전 신청하여 1회용 사용 권한을 발급받아야 합니다. 회사 발급 암호화 USB는 분기별 1회 무상 발급되며, 분실 시 즉시 신고해야 합니다.",
+      "relevant_doc_ids": ["it_security_policy"],
+      "category": "it",
+      "difficulty": 2,
+      "query_type": "negation",
+      "notes": "부정/제약 답변 - '할 수 있다'가 아니라 '원칙 금지'"
+    },
+    {
+      "id": "q20",
+      "question": "주말이나 공휴일에도 회의실을 예약할 수 있나요?",
+      "ground_truth": "제공된 문서에서 해당 정보를 찾을 수 없습니다.",
+      "relevant_doc_ids": [],
+      "category": "general",
+      "difficulty": 3,
+      "query_type": "trap",
+      "notes": "함정 질문 - 회의실 문서에 주말/공휴일 운영 규정 없음. 환각 방지 시스템이 정확히 '정보 없음'으로 답해야 함"
+    }
+  ]
+}
