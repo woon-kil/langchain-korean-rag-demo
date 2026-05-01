@@ -1,0 +1,127 @@
+{
+  "version": "1.0",
+  "description": "한국어 그룹웨어 샘플 코퍼스 매니페스트. ingest.py가 각 문서를 적재할 때 metadata로 활용한다.",
+  "documents": [
+    {
+      "doc_id": "hr_annual_leave",
+      "filename": "hr_annual_leave.md",
+      "title": "연차 휴가 운영 규정",
+      "doc_number": "HR-2024-001",
+      "category": "hr",
+      "subcategory": "leave",
+      "department": "인사팀",
+      "effective_date": "2024-01-01",
+      "topics": ["연차", "휴가", "신청 절차", "잔여일수", "수당"]
+    },
+    {
+      "doc_id": "hr_remote_work",
+      "filename": "hr_remote_work.md",
+      "title": "재택근무 운영 규정",
+      "doc_number": "HR-2024-002",
+      "category": "hr",
+      "subcategory": "work_arrangement",
+      "department": "인사팀",
+      "effective_date": "2024-03-01",
+      "topics": ["재택근무", "원격근무", "코어타임", "보안", "업무 보고"]
+    },
+    {
+      "doc_id": "hr_benefits",
+      "filename": "hr_benefits.md",
+      "title": "복리후생 운영 안내",
+      "doc_number": "HR-2024-003",
+      "category": "hr",
+      "subcategory": "benefits",
+      "department": "인사팀",
+      "effective_date": "2024-01-01",
+      "topics": ["식대", "교통비", "경조사비", "건강검진", "도서 구입", "리프레시 휴가"]
+    },
+    {
+      "doc_id": "edu_training_program",
+      "filename": "edu_training_program.md",
+      "title": "교육 및 자기계발 지원 규정",
+      "doc_number": "HR-2024-005",
+      "category": "education",
+      "subcategory": "training",
+      "department": "인재개발팀",
+      "effective_date": "2024-01-01",
+      "topics": ["사내 교육", "외부 컨퍼런스", "자격증", "학위 과정", "지식공유"]
+    },
+    {
+      "doc_id": "finance_expense",
+      "filename": "finance_expense.md",
+      "title": "경비 정산 및 법인카드 사용 규정",
+      "doc_number": "FIN-2024-001",
+      "category": "finance",
+      "subcategory": "expense",
+      "department": "재무팀",
+      "effective_date": "2024-01-01",
+      "topics": ["법인카드", "출장비", "정산", "결재 한도", "영수증"]
+    },
+    {
+      "doc_id": "finance_procurement",
+      "filename": "finance_procurement.md",
+      "title": "구매 요청 및 품의 절차",
+      "doc_number": "FIN-2024-002",
+      "category": "finance",
+      "subcategory": "procurement",
+      "department": "재무팀",
+      "effective_date": "2024-02-01",
+      "topics": ["구매", "품의", "견적", "결재선", "발주", "검수"]
+    },
+    {
+      "doc_id": "it_security_policy",
+      "filename": "it_security_policy.md",
+      "title": "정보보안 운영 규정",
+      "doc_number": "IT-2024-001",
+      "category": "it",
+      "subcategory": "security",
+      "department": "정보보안팀",
+      "effective_date": "2024-01-01",
+      "topics": ["비밀번호", "VPN", "USB", "외부 메일", "클라우드", "보안 사고"]
+    },
+    {
+      "doc_id": "it_groupware_guide",
+      "filename": "it_groupware_guide.md",
+      "title": "그룹웨어 사용 가이드",
+      "doc_number": "IT-2024-002",
+      "category": "it",
+      "subcategory": "system",
+      "department": "정보시스템팀",
+      "effective_date": "2024-01-15",
+      "topics": ["전자결재", "결재 회수", "게시판", "일정", "알림", "모바일"]
+    },
+    {
+      "doc_id": "it_helpdesk_guide",
+      "filename": "it_helpdesk_guide.md",
+      "title": "IT 헬프데스크 및 장애 대응 안내",
+      "doc_number": "IT-2024-003",
+      "category": "it",
+      "subcategory": "helpdesk",
+      "department": "정보시스템팀",
+      "effective_date": "2024-02-01",
+      "topics": ["헬프데스크", "장애 대응", "비밀번호 초기화", "SW 설치", "권한 요청", "장비 교체"]
+    },
+    {
+      "doc_id": "general_dress_code",
+      "filename": "general_dress_code.md",
+      "title": "복장 및 근무 환경 안내",
+      "doc_number": "GEN-2024-001",
+      "category": "general",
+      "subcategory": "workplace",
+      "department": "총무팀",
+      "effective_date": "2024-01-01",
+      "topics": ["복장", "유연근무", "코어타임", "사무 공간", "반려동물"]
+    },
+    {
+      "doc_id": "general_meeting_room",
+      "filename": "general_meeting_room.md",
+      "title": "회의실 예약 및 이용 규정",
+      "doc_number": "GEN-2024-002",
+      "category": "general",
+      "subcategory": "facility",
+      "department": "총무팀",
+      "effective_date": "2024-01-01",
+      "topics": ["회의실", "예약", "우선순위", "화상회의", "취소", "방문객"]
+    }
+  ]
+}
