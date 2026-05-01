@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# uv
+.uv/
+
+# 환경 변수 (절대 커밋 금지)
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 데이터/결과물 (대용량은 별도 관리)
+evaluate/results/*.json
+!evaluate/results/.gitkeep
+!evaluate/results/eval_*_baseline_v1.json
+!evaluate/results/eval_*_tuning_v2_*.json
+data/embeddings_cache/
+
+# LangSmith
+.langsmith/
+docs/

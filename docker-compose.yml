@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: rag-demo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ragdemo
+      POSTGRES_PASSWORD: ragdemo
+      POSTGRES_DB: rag_demo
+    ports:
+      - "5433:5432"   # 호스트 5432 충돌 방지 → 5433 사용
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ragdemo -d rag_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 선택: Reranker FastAPI (M4 Max에서 직접 띄우는 경우 주석 처리)
+  # reranker:
+  #   build:
+  #     context: ./reranker
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "8001:8001"
+
+volumes:
+  pgdata:
+
+# 사용법:
+#   docker compose up -d postgres
+#   docker compose logs -f postgres   # 헬스체크 확인
+#   docker compose down               # 정리
+#   docker compose down -v            # 볼륨까지 정리
