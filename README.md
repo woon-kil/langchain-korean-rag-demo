@@ -66,7 +66,7 @@ RAGAS Answer Relevancy는 답변에서 N=3 질문을 LLM 역생성한 후 원래
 
 ## 의사결정 로그
 
-면접 시 "왜?"라는 질문에 메트릭 또는 근거로 답변 가능하도록 정리.
+각 결정의 근거를 실측 메트릭과 함께 정리.
 
 ### 1. pgvector + HNSW (Qdrant/FAISS 대신)
 
@@ -216,7 +216,7 @@ uv run python -m evaluate.ragas_eval --tag baseline_v1
 
 ## 한계 및 다음 스텝
 
-- **데이터셋 크기**: 평가 20문은 면접 데모용. 프로덕션은 100+ 권장. 코퍼스 커버리지 100% 달성으로 11개 문서가 모두 한 번 이상 평가에 등장하도록 설계.
+- **데이터셋 크기**: 평가 20문은 본 데모 규모 기준. 프로덕션은 100+ 권장. 코퍼스 커버리지 100% 달성으로 11개 문서가 모두 한 번 이상 평가에 등장하도록 설계.
 - **Cross-encoder Reranker 미적용**: 데모 단순화. Plans.md "Next Steps"에 Phase 2 작업으로 표기. Hybrid RRF가 이미 MRR 0.97 달성으로 Reranker 효과 검증 우선순위 낮춤.
 - **HyDE / Multi-Query Expansion 미적용**: 동일 사유 (Phase 2).
 - **Parent-Child Chunking 미적용**: 1차 단일 청킹. 청크 평균 200자 / 최대 422자로 Lost-in-the-Middle 위험 낮춤.
