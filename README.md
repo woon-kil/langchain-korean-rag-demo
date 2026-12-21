@@ -233,4 +233,4 @@ MIT (코드). `data/corpus/`는 본 데모용으로 작성한 합성 그룹웨�
 
 ## 작성자
 
-Woon-Kil Sui — 한국어 그룹웨어 RAG 시스템 풀스택 엔지니어 (PHP 프로덕션 운영 중, 본 데모는 LangChain 학습 + 비교 분석)
+백운길(Woon-Kil Baek) — 한국어 그룹웨어 RAG 시스템 풀스택 엔지니어 (PHP 프로덕션 운영 중, 본 데모는 LangChain 학습 + 비교 분석)
