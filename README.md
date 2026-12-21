@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | **검색 품질** (자체) | MRR@5 | **0.9737** | ≥ 0.70 | ✅ +0.27 |
 | | Recall@5 | **1.0000** | ≥ 0.80 | ✅ 만점 |
-| | Trap Avoidance | **1.0000** | = 1.0 | ✅ 만점 (환각 방지 작동) |
+| | Trap Avoidance | **1.0000** | = 1.0 | ✅ 만점 (함정 1문항 기준) |
 | **답변 품질** (RAGAS, 2회 평균) | Faithfulness | **0.906** | ≥ 0.85 | ✅ |
 | | Context Precision | **0.940** | ≥ 0.70 | ✅ |
 | | Context Recall | **1.000** | ≥ 0.80 | ✅ 만점 |
@@ -38,7 +38,7 @@ RAGAS Answer Relevancy는 답변에서 N=3 질문을 LLM 역생성한 후 원래
 1. **임베딩 모델 편향**: RAGAS 기본 임베딩이 영어 벤치마크 기준 보정. 한국어 동의어/조사 변형으로 코사인 유사도가 일관되게 낮음.
 2. **stochastic 노이즈**: 동일 설정 2회 측정에서 0.5427 ↔ 0.5273 자연 변동 ±0.015 관측. LLM 등급 업그레이드(gpt-4o-mini → gpt-4o)는 효과 없음.
 
-다른 6개 메트릭(Faithfulness 0.91, Context Recall 1.0, Trap Avoidance 1.0 포함) 종합 시 답변 품질은 production-grade로 판단. 단일 지표가 아닌 다지표 종합 평가를 채택했다.
+다른 6개 메트릭(Faithfulness 0.91, Context Recall 1.0, Trap Avoidance 1.0 포함)은 목표를 넘었다. 다만 20문항(함정 1문항) 규모의 데모 결과이므로 운영 수준의 품질을 보장하는 수치는 아니다. 단일 지표가 아닌 다지표 종합 평가를 채택했다.
 
 평가 결과 JSON: [`evaluate/results/eval_20260501_142135_tuning_v3_strip_sources.json`](evaluate/results/eval_20260501_142135_tuning_v3_strip_sources.json)
 
@@ -217,7 +217,7 @@ uv run python -m evaluate.ragas_eval --tag baseline_v1
 ## 한계 및 다음 스텝
 
 - **데이터셋 크기**: 평가 20문은 본 데모 규모 기준. 프로덕션은 100+ 권장. 코퍼스 커버리지 100% 달성으로 11개 문서가 모두 한 번 이상 평가에 등장하도록 설계.
-- **Cross-encoder Reranker 미적용**: 데모 단순화. Plans.md "Next Steps"에 Phase 2 작업으로 표기. Hybrid RRF가 이미 MRR 0.97 달성으로 Reranker 효과 검증 우선순위 낮춤.
+- **Cross-encoder Reranker 미적용**: 데모 단순화를 위해 다음 단계로 미룸. Hybrid RRF가 이미 MRR 0.97 달성으로 Reranker 효과 검증 우선순위 낮춤.
 - **HyDE / Multi-Query Expansion 미적용**: 동일 사유 (Phase 2).
 - **Parent-Child Chunking 미적용**: 1차 단일 청킹. 청크 평균 200자 / 최대 422자로 Lost-in-the-Middle 위험 낮춤.
 - **RAGAS Answer Relevancy 한국어 한계**: 다지표 종합 평가로 보완 중. **자체 LLM-as-judge AR 메트릭 추가**가 다음 후보.
